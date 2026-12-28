@@ -2,8 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:isar/isar.dart';
-import 'package:path_provider/path_provider.dart';
-
 import 'package:provider/provider.dart';
 import 'package:tappitas/provider/tapa_provider.dart';
 import 'package:tappitas/screens/formTapa/widgets/brewery_row/brewery.dart';
@@ -42,8 +40,11 @@ class _CreaTapaExpandableState extends State<CreaTapaExpandable> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Tappa",
-            style: TextStyle(fontFamily: 'Aladin'), textScaleFactor: 1.4),
+        title: Text(
+          "Tappa",
+          style: TextStyle(fontFamily: 'Aladin'),
+          textScaler: TextScaler.linear(1.4),
+        ),
         actions: [
           deleteTapa(),
         ],
@@ -186,7 +187,7 @@ class _CreaTapaExpandableState extends State<CreaTapaExpandable> {
     return TextButton.icon(
         style: ButtonStyle(
             foregroundColor:
-                MaterialStateColor.resolveWith((states) => Colors.white)),
+                WidgetStateColor.resolveWith((states) => Colors.white)),
         onPressed: () {
           showDialog(
             context: context,

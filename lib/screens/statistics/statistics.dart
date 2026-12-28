@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:isar/isar.dart';
 import 'package:provider/provider.dart';
-import 'package:tappitas/db.dart';
 import 'package:tappitas/models/tapa.dart';
 import 'package:tappitas/provider/order_provider.dart';
 
@@ -13,7 +12,8 @@ class Statistics extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text("Statistics",
-            style: TextStyle(fontFamily: 'Aladin'), textScaleFactor: 1),
+            style: TextStyle(fontFamily: 'Aladin'),
+            textScaler: TextScaler.linear(1.2)),
       ),
       body: SingleChildScrollView(
         child: Column(

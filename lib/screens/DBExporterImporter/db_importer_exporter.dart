@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:isar/isar.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:tappitas/models/tapa.dart';
 
@@ -34,7 +32,8 @@ class _DBImporterExporterState extends State<DBImporterExporter> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title,
-            style: TextStyle(fontFamily: 'Aladin'), textScaleFactor: 1.1),
+            style: TextStyle(fontFamily: 'Aladin'),
+            textScaler: TextScaler.linear(1.1)),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -122,7 +121,7 @@ class _DBImporterExporterState extends State<DBImporterExporter> {
   restoreIsarDB() async {
     final dir = await getApplicationDocumentsDirectory();
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.pickFiles();
 
     if (result != null) {
       File sourceFile = File(result.files.single.path!);

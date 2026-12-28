@@ -2,7 +2,6 @@ import 'dart:core';
 import 'package:flutter/material.dart';
 import 'package:isar/isar.dart';
 import 'package:tappitas/models/tapa.dart';
-import 'package:tappitas/db.dart';
 import 'package:tappitas/utilities.dart';
 
 class Busqueda extends StatefulWidget {
@@ -56,7 +55,8 @@ class _ListaBusquedaState extends State<Busqueda> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Search",
-            style: TextStyle(fontFamily: 'Aladin'), textScaleFactor: 1.2),
+            style: TextStyle(fontFamily: 'Aladin'),
+            textScaler: TextScaler.linear(1.2)),
       ),
       //body: Container()
       body: createListview(context, tapitas, helperMethodToGetTapitas,
