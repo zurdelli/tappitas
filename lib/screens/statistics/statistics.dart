@@ -5,7 +5,6 @@ import 'package:tappitas/data/cap_values.dart';
 import 'package:tappitas/models/tapa.dart';
 import 'package:tappitas/provider/collection_provider.dart';
 import 'package:tappitas/screens/search/search.dart';
-import 'package:tappitas/theme.dart';
 import 'package:tappitas/widgets/labels.dart';
 
 /// One bar: how many caps share a value, and the filter that finds them.
@@ -102,8 +101,8 @@ class StatisticsScreen extends StatelessWidget {
               children: [
                 Text('$value',
                     style: TextStyle(
-                        fontFamily: titleFont,
-                        fontSize: 40,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
                         color: scheme.onSurface)),
                 Text(label, style: TextStyle(color: scheme.onSurfaceVariant)),
               ],

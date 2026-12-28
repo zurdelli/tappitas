@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Font of the logo and the screen titles.
-const String titleFont = 'Aladin';
-
 ThemeData buildTheme(Brightness brightness) {
   final light = brightness == Brightness.light;
 
@@ -41,6 +38,7 @@ ThemeData buildTheme(Brightness brightness) {
   );
 
   return ThemeData(
+    fontFamily: 'Nunito',
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     appBarTheme: AppBarTheme(
@@ -49,8 +47,9 @@ ThemeData buildTheme(Brightness brightness) {
       elevation: 0,
       scrolledUnderElevation: 0,
       titleTextStyle: TextStyle(
-        fontFamily: titleFont,
-        fontSize: 26,
+        fontFamily: 'Nunito',
+        fontSize: 22,
+        fontWeight: FontWeight.w800,
         color: scheme.onSurface,
       ),
     ),

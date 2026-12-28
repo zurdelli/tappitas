@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:tappitas/theme.dart';
 import 'package:tappitas/widgets/labels.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -48,7 +47,7 @@ class _AboutScreenState extends State<AboutScreen> {
             const Text(
               'Tappitas',
               textAlign: TextAlign.center,
-              style: TextStyle(fontFamily: titleFont, fontSize: 48),
+              style: TextStyle(fontSize: 38, fontWeight: FontWeight.w800),
             ),
             Text(_version.isEmpty ? '' : l10n.version(_version),
                 textAlign: TextAlign.center, style: muted),

@@ -25,7 +25,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tappitas', style: TextStyle(fontSize: 32)),
+        title: const Text('Tappitas', style: TextStyle(fontSize: 28)),
         actions: [
           if (ready) ...[
             IconButton(
@@ -83,28 +83,33 @@ class HomeScreen extends StatelessWidget {
     }
 
     final progress = collection.photoProgress;
-    return CustomScrollView(
-      slivers: [
+    // The bar stays in place: only the caps scroll.
+    return Column(
+      children: [
+        _toolbar(context, collection, settings),
         if (progress != null && progress.total > 0)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.optimizing(progress.done, progress.total),
-                      style: Theme.of(context).textTheme.bodySmall),
-                  const SizedBox(height: 6),
-                  LinearProgressIndicator(
-                      value: progress.done / progress.total),
-                ],
-              ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.optimizing(progress.done, progress.total),
+                    style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: 6),
+                LinearProgressIndicator(value: progress.done / progress.total),
+              ],
             ),
           ),
-        SliverToBoxAdapter(child: _toolbar(context, collection, settings)),
-        CapCollection(
-          caps: sortCaps(collection.caps, settings.sortOrder),
-          asList: settings.showAsList,
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+              CapCollection(
+                name: 'home',
+                caps: sortCaps(collection.caps, settings.sortOrder),
+                asList: settings.showAsList,
+              ),
+            ],
+          ),
         ),
       ],
     );

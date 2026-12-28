@@ -287,7 +287,8 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             )
           else
-            CapCollection(caps: results, asList: settings.showAsList),
+            CapCollection(
+                name: 'search', caps: results, asList: settings.showAsList),
         ],
       ),
     );

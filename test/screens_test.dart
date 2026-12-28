@@ -143,4 +143,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 caps'), findsOneWidget);
   });
+
+  testWidgets('a cap opens in a window that closes by tapping outside',
+      (tester) async {
+    await pumpApp(tester, sampleCaps());
+    await tester.tap(find.text('Ambar'));
+    await tester.pumpAndSettle();
+    final window = tester.getSize(find
+        .descendant(of: find.byType(Dialog), matching: find.byType(Material))
+        .first);
+    expect(window.height, lessThan(780 * .85));
+    expect(find.text('2 caps'), findsOneWidget);
+
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+  });
+
+  testWidgets('the bar with the number of caps stays while scrolling',
+      (tester) async {
+    await pumpApp(tester,
+        [for (var i = 1; i <= 60; i++) Tapa(imagen: 'x', brewery: 'B$i')..id = i]);
+    final before = tester.getTopLeft(find.text('60 caps'));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('60 caps')), before);
+  });
 }

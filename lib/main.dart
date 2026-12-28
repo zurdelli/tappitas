@@ -1,5 +1,7 @@
 import 'package:country_picker/country_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tappitas/l10n/app_localizations.dart';
@@ -10,6 +12,10 @@ import 'package:tappitas/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(
+        ['Nunito'], await rootBundle.loadString('fonts/Nunito-OFL.txt'));
+  });
   final settings = SettingsProvider(await SharedPreferences.getInstance());
   final collection = CollectionProvider(settings)..load();
   runApp(TappitasApp(settings: settings, collection: collection));

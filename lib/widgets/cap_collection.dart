@@ -7,15 +7,26 @@ import 'package:tappitas/widgets/labels.dart';
 
 /// Sliver with the given caps, as a grid or as a list.
 class CapCollection extends StatelessWidget {
-  const CapCollection({super.key, required this.caps, this.asList = false});
+  const CapCollection(
+      {super.key,
+      required this.caps,
+      required this.name,
+      this.asList = false});
+
+  /// Tells apart the photos of two screens, so that they do not fly between
+  /// them.
+  final String name;
 
   final List<Tapa> caps;
   final bool asList;
 
-  void _open(BuildContext context, Tapa cap) => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => DetailScreen(id: cap.id)),
-      );
+  Object _tag(Tapa cap) => (name, cap.id);
+
+  void _open(BuildContext context, Tapa cap, double photoSize) {
+    // Otherwise the keyboard of the search would come back when closing.
+    FocusManager.instance.primaryFocus?.unfocus();
+    showCapDetail(context, cap.id, _tag(cap), photoSize);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,26 +58,30 @@ class CapCollection extends StatelessWidget {
               mainAxisExtent: width + text,
             ),
             itemCount: caps.length,
-            itemBuilder: (context, i) => _tile(context, caps[i]),
+            itemBuilder: (context, i) => _tile(context, caps[i], width),
           );
         },
       ),
     );
   }
 
-  Widget _tile(BuildContext context, Tapa cap) {
+  Widget _tile(BuildContext context, Tapa cap, double width) {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
       child: InkWell(
         key: ValueKey(cap.id),
         borderRadius: BorderRadius.circular(16),
-        onTap: () => _open(context, cap),
+        onTap: () => _open(context, cap, width),
         child: Column(
           children: [
             Stack(
               children: [
-                CapPhoto(cap.imagen),
+                CapHero(
+                  tag: _tag(cap),
+                  base64Photo: cap.imagen,
+                  thumbnailSize: width,
+                ),
                 if (cap.favourite)
                   Positioned(
                     right: 0,
@@ -104,7 +119,11 @@ class CapCollection extends StatelessWidget {
     return ListTile(
       key: ValueKey(cap.id),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: CapPhoto(cap.imagen, size: 56),
+      leading: CapHero(
+        tag: _tag(cap),
+        base64Photo: cap.imagen,
+        thumbnailSize: 56,
+      ),
       title: Text(context.nameOf(cap),
           maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: details.isEmpty
@@ -113,7 +132,7 @@ class CapCollection extends StatelessWidget {
       trailing: cap.favourite
           ? Icon(Icons.favorite, size: 18, color: scheme.primary)
           : null,
-      onTap: () => _open(context, cap),
+      onTap: () => _open(context, cap, 56),
     );
   }
 }
