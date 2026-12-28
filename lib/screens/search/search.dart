@@ -1,6 +1,6 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:tappitas/models/tapa.dart';
 import 'package:tappitas/db.dart';
 import 'package:tappitas/utilities.dart';

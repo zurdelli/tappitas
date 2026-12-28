@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:tappitas/provider/order_provider.dart';
 
@@ -24,7 +23,7 @@ class _OrderTypesOptionsState extends State<OrderTypesOptions> {
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(children: [
-          Text("Sort by", style: GoogleFonts.aladin(), textScaleFactor: 2),
+          Text("Sort by", style: TextStyle(fontFamily: 'Aladin'), textScaleFactor: 2),
           ListTile(
             title: const Text('Name'),
             leading: Radio<OrderTypes>(

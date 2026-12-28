@@ -7,32 +7,29 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.6 <3.0.0'
+  sdk: '>=3.9.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
   provider: ^6.0.0
-  path_provider: ^2.1.2 
-  sqflite: ^2.0.0+3
-  path: 
+  path_provider: ^2.1.2
   cupertino_icons: ^1.0.2
   flutter_localizations:
     sdk: flutter
   intl: any
-  image_picker: 
-  image_cropper: ^5.0.0
-  shared_preferences: ^2.0.15
-  location: ^5.0.0
-  geocoding: ^2.1.0
-  flutter_colorpicker:
-  country_picker: 
-  google_fonts:
-  url_launcher: 
-  file_picker:
-  permission_handler: 
-  isar: ^3.1.0+1
-  isar_flutter_libs: ^3.1.0+1
+  image_picker: ^1.0.4
+  image_cropper: ^14.1.0
+  location: ^10.2.0
+  geocoding: ^5.1.0
+  flutter_colorpicker: ^1.0.3
+  country_picker: ^2.0.21
+  url_launcher: ^6.1.14
+  file_picker: ^13.6.3
+  # Maintained fork of isar: the original has no 16 KB page size support,
+  # which Google Play requires.
+  isar_community: ^3.4.1
+  isar_community_flutter_libs: ^3.4.1
 
 dev_dependencies:
   flutter_test:
@@ -44,7 +41,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^2.0.0
-  isar_generator: ^3.1.0+1
+  isar_community_generator: ^3.4.1
   build_runner: ^2.4.8
 
 # For information on the generic Dart part of this file, see the

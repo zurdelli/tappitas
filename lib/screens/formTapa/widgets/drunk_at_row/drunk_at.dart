@@ -117,7 +117,10 @@ class _DrinkedAtRowState extends State<DrinkedAtRow> {
     permissionGranted = await location.hasPermission();
     if (permissionGranted == location_package.PermissionStatus.denied) {
       permissionGranted = await location.requestPermission();
-      if (permissionGranted != location_package.PermissionStatus.granted) {
+      // grantedLimited: approximate location, enough to get the city
+      if (permissionGranted != location_package.PermissionStatus.granted &&
+          permissionGranted !=
+              location_package.PermissionStatus.grantedLimited) {
         return;
       }
     }
@@ -125,11 +128,12 @@ class _DrinkedAtRowState extends State<DrinkedAtRow> {
     locationData = await location.getLocation();
 
     //print("La latitud es: ${locationData.latitude}");
-    double latitud = locationData.latitude ?? 0;
-    double longitud = locationData.longitude ?? 0;
+    double latitud = locationData.latitude;
+    double longitud = locationData.longitude;
 
     List<geocoding_package.Placemark> placemarks =
-        await geocoding_package.placemarkFromCoordinates(latitud, longitud);
+        await geocoding_package.Geocoding()
+            .placemarkFromCoordinates(latitud, longitud);
 
     String place = "${placemarks[0].locality}, ${placemarks[0].country}";
 

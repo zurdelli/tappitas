@@ -100,14 +100,14 @@ class _PhotoRowState extends State<PhotoRow> {
   /// image cropper
   Future _cropImage(File imageFile) async {
     CroppedFile? cropped = await ImageCropper()
-        .cropImage(sourcePath: imageFile.path, aspectRatioPresets: [
-      CropAspectRatioPreset.square,
-    ], uiSettings: [
+        .cropImage(sourcePath: imageFile.path, uiSettings: [
       AndroidUiSettings(
           toolbarTitle: 'Crop',
-          initAspectRatio: CropAspectRatioPreset.original,
+          aspectRatioPresets: [CropAspectRatioPreset.square],
+          initAspectRatio: CropAspectRatioPreset.square,
           lockAspectRatio: true),
-      IOSUiSettings(title: 'Crop')
+      IOSUiSettings(
+          title: 'Crop', aspectRatioPresets: [CropAspectRatioPreset.square])
     ]);
 
     if (cropped != null) {

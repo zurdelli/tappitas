@@ -4,14 +4,10 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:isar/isar.dart';
-import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:tappitas/models/tapa.dart';
+import 'package:tappitas/screens/DBExporterImporter/backup.dart';
 
-/// Class to export or import a sqlite database
+/// Class to export or import the Isar database
 class DBImporterExporter extends StatefulWidget {
   const DBImporterExporter({Key? key, required this.title}) : super(key: key);
 
@@ -23,11 +19,6 @@ class DBImporterExporter extends StatefulWidget {
 
 class _DBImporterExporterState extends State<DBImporterExporter> {
   String message = '';
-
-  String nombreTabla =
-      'tapitas.db'; // must match with the table opened in db.dart
-
-  String targetDir = "/storage/emulated/0/Documents/tappitas";
 
   @override
   Widget build(BuildContext context) {
@@ -70,13 +61,9 @@ class _DBImporterExporterState extends State<DBImporterExporter> {
                               child: Text("Cancel")),
                           TextButton(
                               onPressed: () async {
-                                var databasesPath = await getDatabasesPath();
-                                var dbPath = join(databasesPath, nombreTabla);
-                                await deleteDatabase(dbPath);
-                                setState(() {
-                                  message = 'Successfully deleted DB';
-                                });
                                 Navigator.pop(context2);
+                                await clearTapas();
+                                _showMessage('Successfully deleted DB');
                               },
                               child: Text("Delete"))
                         ],
@@ -89,21 +76,6 @@ class _DBImporterExporterState extends State<DBImporterExporter> {
               title: 'Import database',
               onPressed: () async {
                 restoreIsarDB();
-                // var databasesPath = await getDatabasesPath();
-                // var dbPath = join(databasesPath, nombreTabla);
-
-                // FilePickerResult? result =
-                //     await FilePicker.platform.pickFiles(withData: true);
-
-                // if (result != null) {
-                //   String resultPath = result.files.single.path!;
-                //   File source = File(resultPath);
-                //   await source.copy(dbPath);
-
-                //   setState(() {
-                //     message = 'Successfully imported DB';
-                //   });
-                // }
               },
             ),
             SizedBox(
@@ -119,39 +91,56 @@ class _DBImporterExporterState extends State<DBImporterExporter> {
     );
   }
 
-  restoreIsarDB() async {
-    final dir = await getApplicationDocumentsDirectory();
+  void _showMessage(String text) {
+    if (!mounted) return;
+    setState(() {
+      message = text;
+    });
+  }
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+  Future<void> restoreIsarDB() async {
+    try {
+      final PlatformFile? picked = await FilePicker.pickFile();
+      if (picked == null) return;
 
-    if (result != null) {
-      File sourceFile = File(result.files.single.path!);
+      final dir = await getApplicationDocumentsDirectory();
+      final tempDir = await getTemporaryDirectory();
+      final candidate = File('${tempDir.path}/import_candidate.isar');
+      final sink = candidate.openWrite();
+      await sink.addStream(picked.readAsByteStream());
+      await sink.close();
 
-      await Isar.getInstance()!.close(deleteFromDisk: true).then((_) async {
-        File targetFile = await sourceFile.copy("${dir.path}/default.isar");
-        print("Correctly copied to ${targetFile.path}");
-        await Isar.open(
-          [TapaSchema],
-          directory: dir.path,
-        );
-      });
-
-      setState(() {
-        message = 'Successfully imported DB';
-      });
+      try {
+        await importDatabase(candidate, dir.path);
+      } finally {
+        if (await candidate.exists()) await candidate.delete();
+      }
+      _showMessage('Successfully imported DB');
+    } catch (e) {
+      debugPrint('Import failed: $e');
+      _showMessage('Could not import: the file is not a valid backup');
     }
   }
 
-  backupIsarDB() async {
-    final tapasInstance = Isar.getInstance();
-    String targetFile =
-        "$targetDir/${DateFormat('dd-MM-yyyy,H-m').format(DateTime.now()).toString()}.isar";
-
-    tapasInstance!.copyToFile(targetFile);
-
-    setState(() {
-      message = 'Successfully Exported DB at: \n$targetFile';
-    });
+  Future<void> backupIsarDB() async {
+    try {
+      final tempDir = await getTemporaryDirectory();
+      final backup = await exportDatabase(tempDir.path);
+      final Uri? saved;
+      try {
+        final date = DateFormat('yyyy-MM-dd_HH-mm').format(DateTime.now());
+        saved = await FilePicker.saveFileFromStream(
+          fileName: 'tappitas_$date.isar',
+          data: backup.openRead().map(Uint8List.fromList),
+        );
+      } finally {
+        await backup.delete();
+      }
+      if (saved != null) _showMessage('Successfully exported DB');
+    } catch (e) {
+      debugPrint('Export failed: $e');
+      _showMessage('Could not export the database');
+    }
   }
 }
 

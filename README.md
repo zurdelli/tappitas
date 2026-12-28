@@ -17,7 +17,7 @@ The name comes from Latin American Spanish, where a cap is called *tapita*. The 
 ## Features
 
 ### Backups
-- Tappitas uses a local sqlite database, with the posibility of make backups and restore them
+- Tappitas uses a local Isar database, with the posibility of make backups and restore them
   
 <img src="screenshots/dbManager.jpg" width="250" height="600">
 
