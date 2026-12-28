@@ -1,219 +1,230 @@
 import 'package:flutter/material.dart';
-import 'package:isar/isar.dart';
 import 'package:provider/provider.dart';
-import 'package:tappitas/db.dart';
+import 'package:tappitas/data/cap_query.dart';
+import 'package:tappitas/data/cap_values.dart';
 import 'package:tappitas/models/tapa.dart';
-import 'package:tappitas/provider/order_provider.dart';
+import 'package:tappitas/provider/collection_provider.dart';
+import 'package:tappitas/screens/search/search.dart';
+import 'package:tappitas/theme.dart';
+import 'package:tappitas/widgets/labels.dart';
 
-class Statistics extends StatelessWidget {
-  const Statistics({Key? key}) : super(key: key);
+/// One bar: how many caps share a value, and the filter that finds them.
+class _Bar {
+  const _Bar(this.label, this.count, this.filter);
+
+  final String label;
+  final int count;
+  final CapFilter filter;
+}
+
+class StatisticsScreen extends StatelessWidget {
+  const StatisticsScreen({super.key});
+
+  static const _top = 5;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final caps = context.watch<CollectionProvider>().caps;
+    final sections = _sections(context, caps);
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Statistics",
-            style: TextStyle(fontFamily: 'Aladin'), textScaleFactor: 1),
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Text(
-              "Total: ${context.read<OrderProvider>().cantTappas}",
-              style: TextStyle(
-                fontSize: 20,
+      appBar: AppBar(title: Text(l10n.statistics)),
+      body: caps.isEmpty
+          ? Center(child: Text(l10n.statsEmpty))
+          : SafeArea(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                children: [
+                  _figures(context, [
+                    (l10n.caps, caps.length),
+                    (l10n.countries, sections[l10n.countries]!.length),
+                    (l10n.breweries, sections[l10n.breweries]!.length),
+                  ]),
+                  for (final MapEntry(key: title, value: bars)
+                      in sections.entries)
+                    if (bars.isNotEmpty) _section(context, title, bars),
+                ],
               ),
             ),
-            SingleChildScrollView(
-              //child: Container(),
-              child: FutureBuilder<List<Step>>(
-                  future: getStatistics(),
-                  builder: (BuildContext context,
-                      AsyncSnapshot<List<Step>> snapshot) {
-                    if (snapshot.hasData) {
-                      return EPStatistics(steps: snapshot.data ?? []);
-                    } else {
-                      return Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(16),
-                          child: LinearProgressIndicator(),
-                        ),
-                      );
-                    }
-                  }),
+    );
+  }
+
+  Map<String, List<_Bar>> _sections(BuildContext context, List<Tapa> caps) {
+    final l10n = context.l10n;
+
+    // Different spellings of a brewery ("ambar", "Ambar") count as one.
+    final breweryNames = <String, String>{};
+    final countryNames = <String, String>{};
+    for (final cap in caps) {
+      breweryNames.putIfAbsent(
+          normalize(cap.breweryText), () => cap.breweryText);
+      countryNames.putIfAbsent(cap.countryText, () => context.countryOf(cap));
+    }
+    final years = countBy<int>(caps, (c) => c.dateValue?.year)
+      ..sort((a, b) => b.key.compareTo(a.key));
+
+    return {
+      l10n.countries: [
+        for (final e in countBy<String>(caps, (c) => c.countryText))
+          _Bar(countryNames[e.key]!, e.value, CapFilter(country: e.key)),
+      ],
+      l10n.breweries: [
+        for (final e in countBy<String>(caps, (c) => normalize(c.breweryText)))
+          _Bar(breweryNames[e.key]!, e.value,
+              CapFilter(brewery: breweryNames[e.key])),
+      ],
+      l10n.colors: [
+        for (final e in countBy<String>(caps, (c) => c.colorKey))
+          _Bar(colorLabel(l10n, e.key), e.value, CapFilter(color: e.key)),
+      ],
+      l10n.types: [
+        for (final e in countBy<String>(caps, (c) => c.typeKey))
+          _Bar(typeLabel(l10n, e.key), e.value, CapFilter(type: e.key)),
+      ],
+      l10n.years: [
+        for (final e in years) _Bar('${e.key}', e.value, CapFilter(year: e.key)),
+      ],
+      l10n.places: [
+        for (final e in countBy<String>(caps, (c) => c.placeText))
+          _Bar(e.key, e.value, CapFilter(place: e.key)),
+      ],
+    };
+  }
+
+  Widget _figures(BuildContext context, List<(String, int)> figures) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        for (final (label, value) in figures)
+          Expanded(
+            child: Column(
+              children: [
+                Text('$value',
+                    style: TextStyle(
+                        fontFamily: titleFont,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -.8,
+                        color: scheme.onSurface)),
+                Text(label, style: TextStyle(color: scheme.onSurfaceVariant)),
+              ],
             ),
-          ],
+          ),
+      ],
+    );
+  }
+
+  Widget _section(BuildContext context, String title, List<_Bar> bars) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 40,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(title,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
+                if (bars.length > _top)
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => _AllBarsScreen(title, bars)),
+                    ),
+                    child: Text(context.l10n.seeAll),
+                  ),
+              ],
+            ),
+          ),
+          for (final bar in bars.take(_top)) _BarRow(bar, max: _maxOf(bars)),
+        ],
+      ),
+    );
+  }
+}
+
+int _maxOf(List<_Bar> bars) =>
+    bars.fold(1, (max, bar) => bar.count > max ? bar.count : max);
+
+class _AllBarsScreen extends StatelessWidget {
+  const _AllBarsScreen(this.title, this.bars);
+
+  final String title;
+  final List<_Bar> bars;
+
+  @override
+  Widget build(BuildContext context) {
+    final max = _maxOf(bars);
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          itemCount: bars.length,
+          itemBuilder: (context, i) => _BarRow(bars[i], max: max),
         ),
       ),
     );
   }
 }
 
-/// retorna una ExpansionPanelList
-class EPStatistics extends StatefulWidget {
-  final List<Step> steps;
-  const EPStatistics({Key? key, required this.steps}) : super(key: key);
+/// Bar with its name and value. Tapping it shows the caps.
+class _BarRow extends StatelessWidget {
+  const _BarRow(this.bar, {required this.max});
 
-  @override
-  State<EPStatistics> createState() => _EPStatisticsState(steps: steps);
-}
-
-class _EPStatisticsState extends State<EPStatistics> {
-  _EPStatisticsState({required List<Step> steps}) : _steps = steps;
-
-  final List<Step> _steps;
+  final _Bar bar;
+  final int max;
 
   @override
   Widget build(BuildContext context) {
-    return ExpansionPanelList(
-      animationDuration: const Duration(milliseconds: 500),
-      elevation: 1,
-      expansionCallback: (int index, bool isExpanded) {
-        setState(() {
-          _steps[index].isExpanded = !_steps[index].isExpanded;
-        });
-      },
-      children: _steps.map<ExpansionPanel>((Step step) {
-        return ExpansionPanel(
-          canTapOnHeader: true,
-          headerBuilder: (BuildContext context, bool isExpanded) {
-            return ListTile(
-              title: Text(step.title),
-              titleTextStyle: TextStyle(
-                  fontSize: 24,
-                  color: MediaQuery.of(context).platformBrightness ==
-                          Brightness.light
-                      ? Colors.black
-                      : Colors.white),
-            );
-          },
-          body: ListTile(
-            title: Text(
-              step.body,
-              style: TextStyle(
-                  color: MediaQuery.of(context).platformBrightness ==
-                          Brightness.light
-                      ? Colors.black
-                      : Colors.white),
-            ),
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => SearchScreen(initial: bar.filter)),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(bar.label,
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+                  const SizedBox(width: 12),
+                  Text('${bar.count}'),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
+                  widthFactor: bar.count / max,
+                  child: Container(
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: scheme.primary,
+                      borderRadius: const BorderRadius.horizontal(
+                          right: Radius.circular(4)),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          isExpanded: step.isExpanded,
-        );
-      }).toList(),
+        ),
+      ),
     );
   }
-}
-
-class Step {
-  Step(this.title, this.body, [this.isExpanded = false]);
-  String title;
-  String body;
-  bool isExpanded;
-}
-
-Future<List<Step>> getStatistics() async {
-  var items = [
-    Step('By Color', await listOfSomething("primColor")),
-    Step('By Country', await listOfSomething("brewCountry")),
-    Step('By Brewery', await listOfSomething("brewery")),
-    Step('By Date', await listOfSomething("date")),
-    Step('By Place', await listOfSomething("place")),
-  ];
-  return items;
-}
-
-Future<String> listOfSomething(String clausule) async {
-  final isar = Isar.getInstance();
-  //List<Tapa> tapasAux = await isar!.tapas.where().findAll();
-
-  final lista;
-  Map<String, int> mapaColores = {};
-
-  switch (clausule) {
-    case "primColor":
-      lista = await isar!.tapas
-          .where()
-          .distinctByPrimColor()
-          .primColorProperty()
-          .findAll();
-
-      for (final color in lista) {
-        mapaColores[color!] =
-            await isar.tapas.filter().primColorEqualTo(color).count();
-      }
-      print(lista);
-      break;
-    case "brewCountry":
-      lista = await isar!.tapas
-          .where()
-          .sortByBrewCountryDesc()
-          .distinctByBrewCountry()
-          .brewCountryProperty()
-          .findAll();
-
-      for (final color in lista) {
-        mapaColores[color!] =
-            await isar.tapas.filter().brewCountryEqualTo(color).count();
-      }
-      break;
-    case "brewery":
-      lista = await isar!.tapas
-          .where()
-          .sortByBreweryDesc()
-          .distinctByBrewery()
-          .breweryProperty()
-          .findAll();
-
-      for (final color in lista) {
-        mapaColores[color!] =
-            await isar.tapas.filter().breweryEqualTo(color).count();
-      }
-      break;
-    case "date":
-      lista = await isar!.tapas
-          .where()
-          .sortByDateDesc()
-          .distinctByDate()
-          .dateProperty()
-          .findAll();
-
-      for (final color in lista) {
-        mapaColores[color!] =
-            await isar.tapas.filter().dateEqualTo(color).count();
-      }
-      break;
-    case "place":
-      lista = await isar!.tapas
-          .where()
-          .sortByPlaceDesc()
-          .distinctByPlace()
-          .placeProperty()
-          .findAll();
-
-      for (final color in lista) {
-        mapaColores[color!] =
-            await isar.tapas.filter().placeEqualTo(color).count();
-      }
-      break;
-  }
-
-  //print(mapaColores.toString());
-
-  StringBuffer myString = StringBuffer();
-
-  var sortedByValueList = mapaColores.entries.toList()
-    ..sort((e1, e2) => e1.value.compareTo(e2.value));
-
-  final sortedByValueMap = Map.fromEntries(sortedByValueList.reversed);
-  //print(sortedByValueMap.entries.toList().reversed);
-
-  for (var element in sortedByValueMap.entries) {
-    myString.write(element.value);
-    myString.write(' ');
-    myString.write(element.key.isEmpty ? "undefined" : element.key);
-    myString.write('\n');
-  }
-
-  //print(myString);
-  return myString.toString();
 }

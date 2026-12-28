@@ -1,55 +1,55 @@
+import 'package:country_picker/country_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:tappitas/provider/order_provider.dart';
-import 'package:tappitas/provider/tapa_provider.dart';
-import 'package:tappitas/screens/DBExporterImporter/db_importer_exporter.dart';
-import 'package:tappitas/screens/about/about.dart';
-import 'package:tappitas/screens/formTapa/form_tapa_expandable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tappitas/l10n/app_localizations.dart';
+import 'package:tappitas/provider/collection_provider.dart';
+import 'package:tappitas/provider/settings_provider.dart';
 import 'package:tappitas/screens/home/home.dart';
-import 'package:tappitas/screens/search/search.dart';
-import 'package:tappitas/screens/statistics/statistics.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-//import 'screens/formTapa/form_tapa.dart';
+import 'package:tappitas/theme.dart';
 
-void main() {
-  runApp(MiHome());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    for (final font in ['Aladin', 'Inter', 'InterTight']) {
+      yield LicenseEntryWithLineBreaks(
+          [font], await rootBundle.loadString('fonts/$font-OFL.txt'));
+    }
+  });
+  final settings = SettingsProvider(await SharedPreferences.getInstance());
+  final collection = CollectionProvider(settings)..load();
+  runApp(TappitasApp(settings: settings, collection: collection));
 }
 
-class MiHome extends StatelessWidget {
+class TappitasApp extends StatelessWidget {
+  const TappitasApp(
+      {super.key, required this.settings, required this.collection});
+
+  final SettingsProvider settings;
+  final CollectionProvider collection;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => OrderProvider()),
-        ChangeNotifierProvider(create: (context) => TapaProvider()),
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: collection),
       ],
-      child: MaterialApp(
-        localizationsDelegates: [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: [
-          Locale('en'), // English
-          Locale('es'), // Spanish
-        ],
-        debugShowCheckedModeBanner: false,
-        initialRoute: "/",
-        routes: {
-          "/": (context) => Lista(),
-          "/formtapa": (context) => CreaTapaExpandable(),
-          "/busqtapa": (context) => Busqueda(),
-          "/statistics": (context) => Statistics(),
-          "/about": (context) => About(),
-          "/dbie": (context) => DBImporterExporter(
-                title: 'DB Manager',
-              )
-        },
-        theme: ThemeData(
-          useMaterial3: true,
-        ),
-        darkTheme: ThemeData.dark(
-          useMaterial3: true,
+      child: Consumer<SettingsProvider>(
+        builder: (context, settings, _) => MaterialApp(
+          title: 'Tappitas',
+          debugShowCheckedModeBanner: false,
+          localizationsDelegates: const [
+            CountryLocalizations.delegate,
+            ...AppLocalizations.localizationsDelegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildTheme(Brightness.light),
+          darkTheme: buildTheme(Brightness.dark),
+          themeMode: settings.themeMode,
+          home: const HomeScreen(),
         ),
       ),
     );

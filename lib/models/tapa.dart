@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 part 'tapa.g.dart';
 
 /// Model of tappa
@@ -32,24 +32,6 @@ class Tapa {
       this.isFavorited,
       this.rating,
       this.model});
-
-  // Map<String, dynamic> toMap() {
-  //   return {
-  //     'id': id,
-  //     'imagen': imagen,
-  //     'brewery': brewery,
-  //     'brewCountry': brewCountry,
-  //     'brewCountryCode': brewCountryCode,
-  //     'date': date.toString(),
-  //     'place': place,
-  //     'primColor': primColor,
-  //     'secoColor': secoColor,
-  //     'type': type,
-  //     'isFavorited': isFavorited,
-  //     'rating': rating,
-  //     'model': model
-  //   };
-  // }
 
   @override
   String toString() {
