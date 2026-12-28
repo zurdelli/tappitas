@@ -7,7 +7,7 @@ Requisitos: Flutter 3.50 o posterior (`flutter upgrade`) y JDK 17 o posterior.
 La versión de Play lleva otra firma que el APK antiguo, así que Android no deja
 actualizar de una a otra. En la app antigua usa **Export database**, comprueba
 que el fichero `.isar` existe en `Documents/tappitas` y cópialo fuera del móvil.
-Después desinstala, instala la nueva y usa **Import database**.
+Después desinstala, instala la nueva y usa **Ajustes → Importar colección**.
 
 ## 1. Crear la clave de subida (una sola vez)
 
@@ -85,6 +85,7 @@ En cada subida nueva, aumenta el número tras el `+` de `version:` en
 > • Consulta estadísticas por color, país, cervecería, fecha y lugar
 > • Exporta e importa copias de seguridad
 >
-> Sin cuentas ni anuncios. Tu colección se guarda en tu dispositivo.
+> • Marca tus favoritas y evita añadir chapas repetidas
+> • Tema claro y oscuro, en español e inglés
 >
-> La interfaz está en inglés.
+> Sin cuentas ni anuncios. Tu colección se guarda en tu dispositivo.

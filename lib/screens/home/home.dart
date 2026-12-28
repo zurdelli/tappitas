@@ -1,108 +1,159 @@
-import 'dart:core';
-// import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:isar_community/isar.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:tappitas/models/tapa.dart';
-import 'package:tappitas/provider/order_provider.dart';
-import 'package:tappitas/provider/tapa_provider.dart';
-import 'package:tappitas/screens/home/widgets/app_bar.dart';
-import 'package:tappitas/utilities.dart';
+import 'package:tappitas/data/cap_query.dart';
+import 'package:tappitas/provider/collection_provider.dart';
+import 'package:tappitas/provider/settings_provider.dart';
+import 'package:tappitas/screens/form/form.dart';
+import 'package:tappitas/screens/search/search.dart';
+import 'package:tappitas/screens/settings/settings.dart';
+import 'package:tappitas/screens/statistics/statistics.dart';
+import 'package:tappitas/widgets/cap_collection.dart';
+import 'package:tappitas/widgets/labels.dart';
 
-late String lastOrderMethod;
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
-class Lista extends StatefulWidget {
-  @override
-  _ListaState createState() => _ListaState();
-}
-
-class _ListaState extends State<Lista> {
-  List<Tapa> tapitas = [];
-  static late Isar tapasInstance;
-
-  @override
-  void initState() {
-    super.initState();
-
-    lastOrderMethod = "brewery";
-
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final dir = await getApplicationDocumentsDirectory();
-
-      tapasInstance = await Isar.open(
-        [TapaSchema],
-        directory: dir.path,
-      );
-      cargaTapitas(lastOrderMethod);
-    });
-  }
-
-  /// Carga tapitas sera el metodo encargado del setState
-  void cargaTapitas(String lastOrderMethod) async {
-    tapasInstance = Isar.getInstance()!;
-
-    /// auxTapa es una lista de tapas obtenida desde la ddbb
-    final auxTapa = tapasInstance.tapas.where();
-    List<Tapa> listaAux;
-    switch (lastOrderMethod) {
-      case "brewery":
-        listaAux = await auxTapa.sortByBrewery().findAll();
-        break;
-      case "brewCountry":
-        listaAux = await auxTapa.sortByBrewCountry().findAll();
-        break;
-      case "date":
-        listaAux = await auxTapa.sortByDate().findAll();
-        break;
-      case "primColor":
-        listaAux = await auxTapa.sortByPrimColor().findAll();
-        break;
-      case "place":
-        listaAux = await auxTapa.sortByPlace().findAll();
-        break;
-      default:
-        listaAux = await auxTapa.findAll();
-        break;
-    }
-
-    setState(() {
-      tapitas = listaAux;
-      context.read<OrderProvider>().cantTappas = tapitas.length;
-    });
-  }
+  void _go(BuildContext context, Widget screen) =>
+      Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
 
   @override
   Widget build(BuildContext context) {
-    lastOrderMethod = context.read<OrderProvider>().orderString;
+    final l10n = context.l10n;
+    final collection = context.watch<CollectionProvider>();
+    final settings = context.watch<SettingsProvider>();
+    final ready = !collection.loading && !collection.failed;
 
     return Scaffold(
-        appBar: MyAppBar(titulo: "Tappitas", callback: cargaTapitas),
-        floatingActionButton: FloatingActionButton(
-          child: Icon(Icons.add),
-          onPressed: () {
-            clearProvider();
-            Navigator.pushNamed(context, "/formtapa", arguments: 0)
-                // Necesario para el reload de la listview
-                .then((_) => cargaTapitas(lastOrderMethod));
-          },
-        ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        body: createListview(context, tapitas, cargaTapitas, null));
-    //body: lista());
+      appBar: AppBar(
+        title: const Text('Tappitas', style: TextStyle(fontSize: 32)),
+        actions: [
+          if (ready) ...[
+            IconButton(
+              tooltip: l10n.search,
+              icon: const Icon(Icons.search),
+              onPressed: () => _go(context, const SearchScreen()),
+            ),
+            IconButton(
+              tooltip: l10n.statistics,
+              icon: const Icon(Icons.bar_chart_rounded),
+              onPressed: () => _go(context, const StatisticsScreen()),
+            ),
+            IconButton(
+              tooltip: l10n.settings,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => _go(context, const SettingsScreen()),
+            ),
+          ],
+        ],
+      ),
+      floatingActionButton: ready
+          ? FloatingActionButton(
+              tooltip: l10n.addCap,
+              onPressed: () => _go(context, const CapFormScreen()),
+              child: const Icon(Icons.add),
+            )
+          : null,
+      body: _body(context, collection, settings),
+    );
   }
 
-  clearProvider() {
-    context.read<TapaProvider>().brewCountry = "";
-    context.read<TapaProvider>().brewCountryCode = "";
-    context.read<TapaProvider>().brewery = "";
-    context.read<TapaProvider>().color1 = Colors.transparent;
-    context.read<TapaProvider>().color2 = Colors.transparent;
-    context.read<TapaProvider>().date = "";
-    context.read<TapaProvider>().model = "";
-    context.read<TapaProvider>().place = "";
-    context.read<TapaProvider>().rating = 0;
-    context.read<TapaProvider>().tapaAsString = "";
-    context.read<TapaProvider>().type = "";
+  Widget _body(BuildContext context, CollectionProvider collection,
+      SettingsProvider settings) {
+    final l10n = context.l10n;
+    if (collection.failed) return Center(child: Text(l10n.loadError));
+    if (collection.loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (collection.caps.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l10n.emptyTitle,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              Text(l10n.emptyBody, textAlign: TextAlign.center),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final progress = collection.photoProgress;
+    return CustomScrollView(
+      slivers: [
+        if (progress != null && progress.total > 0)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.optimizing(progress.done, progress.total),
+                      style: Theme.of(context).textTheme.bodySmall),
+                  const SizedBox(height: 6),
+                  LinearProgressIndicator(
+                      value: progress.done / progress.total),
+                ],
+              ),
+            ),
+          ),
+        SliverToBoxAdapter(child: _toolbar(context, collection, settings)),
+        CapCollection(
+          caps: sortCaps(collection.caps, settings.sortOrder),
+          asList: settings.showAsList,
+        ),
+      ],
+    );
+  }
+
+  Widget _toolbar(BuildContext context, CollectionProvider collection,
+      SettingsProvider settings) {
+    final l10n = context.l10n;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(l10n.capsCount(collection.caps.length),
+                style: TextStyle(color: muted)),
+          ),
+          PopupMenuButton<SortOrder>(
+            tooltip: l10n.sortBy,
+            icon: Icon(Icons.swap_vert, color: muted),
+            initialValue: settings.sortOrder,
+            onSelected: (order) => settings.sortOrder = order,
+            itemBuilder: (context) => [
+              for (final order in SortOrder.values)
+                PopupMenuItem(
+                  value: order,
+                  child: Text(switch (order) {
+                    SortOrder.brewery => l10n.brewery,
+                    SortOrder.country => l10n.country,
+                    SortOrder.date => l10n.date,
+                    SortOrder.color => l10n.color,
+                    SortOrder.place => l10n.place,
+                    SortOrder.added => l10n.sortAdded,
+                  }),
+                ),
+            ],
+          ),
+          IconButton(
+            tooltip: settings.showAsList ? l10n.viewGrid : l10n.viewList,
+            icon: Icon(
+              settings.showAsList
+                  ? Icons.grid_view_rounded
+                  : Icons.view_list_rounded,
+              color: muted,
+            ),
+            onPressed: () => settings.showAsList = !settings.showAsList,
+          ),
+        ],
+      ),
+    );
   }
 }

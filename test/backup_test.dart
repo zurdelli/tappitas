@@ -1,29 +1,17 @@
-import 'dart:convert';
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 import 'package:tappitas/models/tapa.dart';
-import 'package:tappitas/screens/DBExporterImporter/backup.dart';
+import 'package:tappitas/data/backup.dart';
+
+import 'isar_setup.dart';
 
 void main() {
   late Directory dir;
   late Isar isar;
 
-  setUpAll(() async {
-    final configFile = File('.dart_tool/package_config.json').absolute;
-    final config = jsonDecode(await configFile.readAsString());
-    final root = (config['packages'] as List).firstWhere(
-        (p) => p['name'] == 'isar_community_flutter_libs')['rootUri'];
-    final libs = configFile.uri.resolve('$root/');
-    await Isar.initializeIsarCore(libraries: {
-      Abi.linuxX64: libs.resolve('linux/libisar.so').toFilePath(),
-      Abi.macosArm64: libs.resolve('macos/libisar.dylib').toFilePath(),
-      Abi.macosX64: libs.resolve('macos/libisar.dylib').toFilePath(),
-      Abi.windowsX64: libs.resolve('windows/isar.dll').toFilePath(),
-    });
-  });
+  setUpAll(initIsarForTests);
 
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('tappitas_test');
@@ -37,18 +25,18 @@ void main() {
   });
 
   test('exports and imports the collection', () async {
-    final backup = await exportDatabase(dir.path);
-    await clearTapas();
+    final backup = await exportDatabase(isar, dir.path);
+    await isar.writeTxn(() => isar.tapas.clear());
     expect(await isar.tapas.count(), 0);
 
-    await importDatabase(backup, dir.path);
+    await importDatabase(isar, backup, dir.path);
     final tapas = await isar.tapas.where().findAll();
     expect(tapas.single.brewery, 'Mine');
   });
 
   test('imports a backup made with the original isar 3.1.0', () async {
     await importDatabase(
-        File('test/fixtures/backup_isar_3_1_0.isar'), dir.path);
+        isar, File('test/fixtures/backup_isar_3_1_0.isar'), dir.path);
     final tapas = await isar.tapas.where().findAll();
     expect(tapas.length, 20);
     expect(tapas.first.brewery, 'Brewery 1');
@@ -72,7 +60,7 @@ void main() {
   test('an invalid file is rejected and keeps the collection', () async {
     final bad = File('${dir.path}/bad.isar');
     await bad.writeAsString('not a database ' * 1000);
-    await expectLater(importDatabase(bad, dir.path), throwsA(anything));
+    await expectLater(importDatabase(isar, bad, dir.path), throwsA(anything));
     final tapas = await isar.tapas.where().findAll();
     expect(tapas.single.brewery, 'Mine');
   });

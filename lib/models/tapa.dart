@@ -33,24 +33,6 @@ class Tapa {
       this.rating,
       this.model});
 
-  // Map<String, dynamic> toMap() {
-  //   return {
-  //     'id': id,
-  //     'imagen': imagen,
-  //     'brewery': brewery,
-  //     'brewCountry': brewCountry,
-  //     'brewCountryCode': brewCountryCode,
-  //     'date': date.toString(),
-  //     'place': place,
-  //     'primColor': primColor,
-  //     'secoColor': secoColor,
-  //     'type': type,
-  //     'isFavorited': isFavorited,
-  //     'rating': rating,
-  //     'model': model
-  //   };
-  // }
-
   @override
   String toString() {
     return 'Tapa{id: $id, tipo: $type, marca: $brewery}';

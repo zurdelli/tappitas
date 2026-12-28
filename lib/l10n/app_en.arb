@@ -1,0 +1,164 @@
+{
+  "@@locale": "en",
+  "capsCount": "{count, plural, =0{No caps} =1{1 cap} other{{count} caps}}",
+  "@capsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "search": "Search",
+  "statistics": "Statistics",
+  "settings": "Settings",
+  "addCap": "Add cap",
+  "newCap": "New cap",
+  "editCap": "Edit cap",
+  "sortBy": "Sort by",
+  "sortAdded": "Last added",
+  "viewGrid": "View as grid",
+  "viewList": "View as list",
+  "emptyTitle": "Your collection starts here",
+  "emptyBody": "Add your first cap with a photo.",
+  "loadError": "The collection could not be opened",
+  "optimizing": "Optimising photos: {done} of {total}",
+  "@optimizing": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noName": "Unnamed",
+  "brewery": "Brewery",
+  "model": "Model or text",
+  "country": "Country",
+  "type": "Type",
+  "color": "Colour",
+  "date": "Date",
+  "place": "Place",
+  "rating": "Rating",
+  "favourite": "Favourite",
+  "favourites": "Favourites",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "none": "None",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "clear": "Clear",
+  "clearAll": "Clear all",
+  "deleteCapTitle": "Delete this cap?",
+  "deleteCapBody": "This cannot be undone.",
+  "photoAdd": "Add photo",
+  "photoChange": "Change photo",
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "crop": "Crop",
+  "photoRequired": "Add a photo to save the cap",
+  "photoError": "The photo could not be loaded",
+  "saveError": "The change could not be saved",
+  "alreadyHave": "{count, plural, =1{You already have 1 like this} other{You already have {count} like this}}",
+  "@alreadyHave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "findCountry": "Look up the brewery on Google",
+  "breweryRequired": "Enter the brewery first",
+  "useLocation": "Use my location",
+  "locationError": "The location could not be found",
+  "discardTitle": "Discard changes?",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "searchHint": "Brewery, model, place…",
+  "year": "Year",
+  "noResults": "No caps match your search",
+  "countries": "Countries",
+  "breweries": "Breweries",
+  "colors": "Colours",
+  "types": "Types",
+  "years": "Years",
+  "places": "Places",
+  "caps": "Caps",
+  "seeAll": "See all",
+  "statsEmpty": "Add caps to see your statistics",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "backup": "Backup",
+  "exportTitle": "Export collection",
+  "exportBody": "Save a copy wherever you choose",
+  "importTitle": "Import collection",
+  "importBody": "Replaces the current collection with a copy",
+  "importConfirm": "Your current {count} caps will be replaced by those in the file.",
+  "@importConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAction": "Choose file",
+  "exportDone": "Collection exported",
+  "exportError": "The collection could not be exported",
+  "importDone": "Collection imported",
+  "importError": "The file is not a valid backup",
+  "dangerZone": "Danger zone",
+  "deleteAll": "Delete the whole collection",
+  "deleteAllBody": "All {count} caps will be deleted. Export a copy first if you want to keep them.",
+  "@deleteAllBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAllAgain": "Are you completely sure?",
+  "deleteAllDone": "Collection deleted",
+  "continueAction": "Continue",
+  "about": "About",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBody": "Tappitas helps you catalogue and browse your bottle cap collection.",
+  "aboutPrivacy": "Your collection is stored on your device: no accounts, no ads.",
+  "privacyPolicy": "Privacy policy",
+  "contact": "Contact",
+  "licenses": "Licences",
+  "developedBy": "Developed by Zurdelli",
+  "linkError": "The link could not be opened",
+  "colorPink": "Pink",
+  "colorRed": "Red",
+  "colorPurple": "Purple",
+  "colorBlue": "Blue",
+  "colorLightBlue": "Light blue",
+  "colorGreen": "Green",
+  "colorYellow": "Yellow",
+  "colorGold": "Gold",
+  "colorOrange": "Orange",
+  "colorBrown": "Brown",
+  "colorBeige": "Beige",
+  "colorWhite": "White",
+  "colorGrey": "Grey",
+  "colorBlack": "Black",
+  "typeAmber": "Amber (Dubbel, Tripel)",
+  "typeRed": "Red",
+  "typeAlcoholFree": "Alcohol free",
+  "typeSoftDrink": "Soft drink",
+  "typeWater": "Water",
+  "typeCider": "Cider",
+  "typeOther": "Other"
+}

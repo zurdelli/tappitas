@@ -8,8 +8,8 @@ ads and no analytics.
 
 ## Data stored on your device
 
-The caps you add (photo, brewery, country, type, date, place, colours and
-rating) are stored in a local database on your device. If device backup is
+The caps you add (photo, brewery, country, type, date, place, colour,
+rating and favourites) are stored in a local database on your device. If device backup is
 enabled in Android, the system may include that data in your own Google backup.
 
 ## Permissions
@@ -30,7 +30,7 @@ your device through the app.
 
 ## Deleting your data
 
-You can delete a single cap, the whole collection ("Delete database") or
+You can delete a single cap, the whole collection (in Settings) or
 everything by uninstalling the app. Exported backup files must be deleted by you.
 
 ## Contact

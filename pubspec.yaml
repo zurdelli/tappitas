@@ -22,7 +22,6 @@ dependencies:
   image_cropper: ^14.1.0
   location: ^10.2.0
   geocoding: ^5.1.0
-  flutter_colorpicker: ^1.0.3
   country_picker: ^2.0.21
   url_launcher: ^6.1.14
   file_picker: ^13.6.3
@@ -30,6 +29,9 @@ dependencies:
   # which Google Play requires.
   isar_community: ^3.4.1
   isar_community_flutter_libs: ^3.4.1
+  shared_preferences: ^2.5.6
+  package_info_plus: ^10.2.2
+  image: ^4.15.1
 
 dev_dependencies:
   flutter_test:
@@ -50,9 +52,8 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
- 
-  assets:
-     - assets/images/
+  generate: true
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -67,24 +68,6 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Corben
-      fonts:
-        - asset: fonts/Corben/Corben-Bold.ttf
-          weight: 700
     - family: Aladin
       fonts:
         - asset: fonts/Aladin.ttf
-          weight: 700
-    - family: LeckerliOne
-      fonts:
-        - asset: fonts/LeckerliOne.ttf
-          weight: 700
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/custom-fonts/#from-packages
-  #generate: true
