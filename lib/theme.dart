@@ -1,5 +1,26 @@
 import 'package:flutter/material.dart';
 
+/// Only for the name of the app, as in its icon.
+const String logoFont = 'Aladin';
+const String titleFont = 'InterTight';
+const String textFont = 'Inter';
+
+const _textTheme = TextTheme(
+  headlineSmall: TextStyle(
+      fontFamily: titleFont, fontWeight: FontWeight.w700, letterSpacing: -.4),
+  titleLarge: TextStyle(
+      fontFamily: titleFont, fontWeight: FontWeight.w600, letterSpacing: -.3),
+  titleMedium: TextStyle(
+      fontFamily: titleFont, fontWeight: FontWeight.w600, letterSpacing: -.2),
+  titleSmall: TextStyle(
+      fontFamily: titleFont, fontWeight: FontWeight.w600, letterSpacing: 0),
+  // Material spaces the letters more than this font needs.
+  bodyLarge: TextStyle(fontFamily: textFont, letterSpacing: 0),
+  bodyMedium: TextStyle(fontFamily: textFont, letterSpacing: 0),
+  bodySmall: TextStyle(fontFamily: textFont, letterSpacing: 0),
+  labelLarge: TextStyle(fontFamily: textFont, letterSpacing: 0),
+);
+
 ThemeData buildTheme(Brightness brightness) {
   final light = brightness == Brightness.light;
 
@@ -38,7 +59,8 @@ ThemeData buildTheme(Brightness brightness) {
   );
 
   return ThemeData(
-    fontFamily: 'Nunito',
+    fontFamily: textFont,
+    textTheme: _textTheme,
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     appBarTheme: AppBarTheme(
@@ -47,9 +69,10 @@ ThemeData buildTheme(Brightness brightness) {
       elevation: 0,
       scrolledUnderElevation: 0,
       titleTextStyle: TextStyle(
-        fontFamily: 'Nunito',
-        fontSize: 22,
-        fontWeight: FontWeight.w800,
+        fontFamily: titleFont,
+        fontSize: 21,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -.3,
         color: scheme.onSurface,
       ),
     ),

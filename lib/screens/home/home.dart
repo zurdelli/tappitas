@@ -7,6 +7,7 @@ import 'package:tappitas/screens/form/form.dart';
 import 'package:tappitas/screens/search/search.dart';
 import 'package:tappitas/screens/settings/settings.dart';
 import 'package:tappitas/screens/statistics/statistics.dart';
+import 'package:tappitas/theme.dart';
 import 'package:tappitas/widgets/cap_collection.dart';
 import 'package:tappitas/widgets/labels.dart';
 
@@ -25,7 +26,15 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tappitas', style: TextStyle(fontSize: 28)),
+        title: const Text(
+          'Tappitas',
+          style: TextStyle(
+            fontFamily: logoFont,
+            fontSize: 32,
+            fontWeight: FontWeight.w400,
+            letterSpacing: 0,
+          ),
+        ),
         actions: [
           if (ready) ...[
             IconButton(

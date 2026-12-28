@@ -286,6 +286,7 @@ class _CapFormScreenState extends State<CapFormScreen> {
                 gap,
                 DropdownButtonFormField<String>(
                   initialValue: _type,
+                  style: Theme.of(context).textTheme.bodyLarge,
                   isExpanded: true,
                   decoration: InputDecoration(labelText: l10n.type),
                   items: [

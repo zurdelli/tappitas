@@ -13,8 +13,10 @@ import 'package:tappitas/theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks(
-        ['Nunito'], await rootBundle.loadString('fonts/Nunito-OFL.txt'));
+    for (final font in ['Aladin', 'Inter', 'InterTight']) {
+      yield LicenseEntryWithLineBreaks(
+          [font], await rootBundle.loadString('fonts/$font-OFL.txt'));
+    }
   });
   final settings = SettingsProvider(await SharedPreferences.getInstance());
   final collection = CollectionProvider(settings)..load();

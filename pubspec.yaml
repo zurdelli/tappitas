@@ -54,10 +54,20 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # The three fonts are free (SIL Open Font License). Their licences must be
+  # included: they are shown in About > Licences.
   assets:
-    - fonts/Nunito-OFL.txt
+    - fonts/Aladin-OFL.txt
+    - fonts/Inter-OFL.txt
+    - fonts/InterTight-OFL.txt
 
   fonts:
-    - family: Nunito
+    - family: Aladin
       fonts:
-        - asset: fonts/Nunito.ttf
+        - asset: fonts/Aladin.ttf
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter.ttf
+    - family: InterTight
+      fonts:
+        - asset: fonts/InterTight.ttf
