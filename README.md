@@ -7,57 +7,20 @@ The name comes from Latin American Spanish, where a cap is called *tapita*. The 
 
 - Download the [apk](https://drive.google.com/file/d/15e-zteLUPEWXlkxvFcpomaCJ3ViL9m8x/view?usp=share_link)
 
-## Screenshots
-
-### Main screen
-- This is the main screen, where a list of tappas is loaded
-
-<img src="screenshots/tappitas.jpg" width="250" height="600">
-
 ## Features
 
-### Backups
-- Tappitas uses a local sqlite database, with the posibility of make backups and restore them
-  
-<img src="screenshots/dbManager.jpg" width="250" height="600">
+- **Collection** as a grid or as a list, sorted by brewery, country, date, colour, place or last added
+- **Search as you type**, with filters for country, type, colour, year and favourites
+- **Statistics** by country, brewery, colour, type, year and place. Tap a bar to see its caps
+- **Add a cap** with a photo from the camera or the gallery, cropped to a circle. The form warns you if you already have caps from the same brewery
+- **Favourites and rating**
+- **Backups**: export and import the whole collection as a file
+- Light and dark theme, in English and Spanish
 
-### Statistics
-- To know how much caps you have, and sort by their own characteristics (color, brewery, brewery country, date, place, etc.)
-  
-<img src="screenshots/statistics.jpg" width="250" height="600">
+The collection is stored on the device in an [Isar](https://github.com/isar-community/isar-community) database.
 
-### Sort
-- You can sort the list of tappas
+## Development
 
-<img src="screenshots/sort.jpg" width="250" height="600">
-
-### Add/Edit a tappa
-
- - Photo: Use of image picker & image cropper to take a pic (or upload from gallery) of the cap and crop to fit in a circle
-
-<img src="screenshots/photo.gif" width="250" height="600">
-
-
- - Brewery: You can search the country of the brewery in google with the search feature
-
-<img src="screenshots/brewery_.gif" width="250" height="600">
-
-
- - Type: You have a list of the most common types of beer
-
-
- - Date & Place: Use of a date picker to pick a date, and use of a localizator feature to pick the place you are right now, if you are drinking the beer now
-
-<img src="screenshots/place.gif" width="250" height="600">
-
-
-
- - Colors: You can pick the primary and secondary color of the cap easily from a dialog
-
-<img src="screenshots/colors.gif" width="250" height="600">
-
-## to-do
-
-- [ ] Translations
-- [X] Backup database
-- [ ] Use bloc pattern
+- `flutter test` runs the tests
+- Texts are in `lib/l10n/*.arb`. After changing them, run `flutter gen-l10n`
+- [PUBLISHING.md](PUBLISHING.md) explains how to publish a version
