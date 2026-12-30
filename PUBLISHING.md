@@ -66,6 +66,3 @@ En cada subida nueva, aumenta el número tras el `+` de `version:` en
 
 Los textos en español e inglés, los gráficos y las respuestas a los formularios
 están en [store/ficha-google-play.md](store/ficha-google-play.md).
-
-El icono `store/icon-512.png` está ampliado desde 192 px: sustitúyelo por el
-original en 512x512 si lo conservas.

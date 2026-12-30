@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Only for the name of the app, as in its icon.
-const String logoFont = 'Aladin';
+/// Only for the name of the app: it has no other letters. Its T is the one of
+/// the icon.
+const String logoFont = 'TappitasLogo';
 const String titleFont = 'InterTight';
 const String textFont = 'Inter';
 

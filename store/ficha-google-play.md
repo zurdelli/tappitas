@@ -1,8 +1,3 @@
-# Ficha de Google Play
-
-Textos listos para copiar en Play Console. Los límites de caracteres están
-comprobados. Idioma predeterminado: español (España); traducción: inglés.
-
 ## 1. Español (es-ES)
 
 ### Nombre de la aplicación (máx. 30)
@@ -119,33 +114,33 @@ First version of Tappitas on Google Play:
 
 ## 3. Gráficos
 
-| Campo | Archivo |
-| --- | --- |
-| Icono (512x512) | `store/icon-512.png` |
-| Gráfico de funciones, español (1024x500) | `store/feature-graphic-es-1024x500.png` |
-| Gráfico de funciones, inglés (1024x500) | `store/feature-graphic-en-1024x500.png` |
-| Capturas de teléfono (1080x2160) | `store/screenshots/`, en el orden de su número |
+| Campo                                    | Archivo                                        |
+| ---------------------------------------- | ---------------------------------------------- |
+| Icono (512x512)                          | `store/icon-512.png`                           |
+| Gráfico de funciones, español (1024x500) | `store/feature-graphic-es-1024x500.png`        |
+| Gráfico de funciones, inglés (1024x500)  | `store/feature-graphic-en-1024x500.png`        |
+| Capturas de teléfono (1080x2160)         | `store/screenshots/`, en el orden de su número |
 
 ## 4. Configuración de la ficha
 
-| Campo | Valor |
-| --- | --- |
-| Tipo | Aplicación, gratuita |
-| Categoría | Estilo de vida |
-| Correo de contacto | **Pendiente.** Es obligatorio y se ve en público: mejor uno dedicado a la app |
-| Sitio web (opcional) | https://github.com/zurdelli/tappitas |
-| Política de privacidad | https://github.com/zurdelli/tappitas/blob/master/PRIVACY.md |
+| Campo                  | Valor                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| Tipo                   | Aplicación, gratuita                                                          |
+| Categoría              | Estilo de vida                                                                |
+| Correo de contacto     | **Pendiente.** Es obligatorio y se ve en público: mejor uno dedicado a la app |
+| Sitio web (opcional)   | https://github.com/zurdelli/tappitas                                          |
+| Política de privacidad | https://github.com/zurdelli/tappitas/blob/master/PRIVACY.md                   |
 
 ## 5. Contenido de la aplicación
 
-| Formulario | Respuesta |
-| --- | --- |
-| Acceso a la aplicación | Todo disponible sin restricciones |
-| Anuncios | No contiene |
-| Público objetivo | Solo mayores de 18 años, por la temática |
-| Clasificación de contenido | Declara referencias a alcohol. No vende alcohol. Sin violencia, sexo, apuestas ni contacto entre usuarios |
-| ID de publicidad | No se usa |
-| Aplicación de noticias, sanitaria, financiera o gubernamental | No |
+| Formulario                                                    | Respuesta                                                                                                 |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Acceso a la aplicación                                        | Todo disponible sin restricciones                                                                         |
+| Anuncios                                                      | No contiene                                                                                               |
+| Público objetivo                                              | Solo mayores de 18 años, por la temática                                                                  |
+| Clasificación de contenido                                    | Declara referencias a alcohol. No vende alcohol. Sin violencia, sexo, apuestas ni contacto entre usuarios |
+| ID de publicidad                                              | No se usa                                                                                                 |
+| Aplicación de noticias, sanitaria, financiera o gubernamental | No                                                                                                        |
 
 ### Seguridad de los datos
 
