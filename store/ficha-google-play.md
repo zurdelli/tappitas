@@ -119,7 +119,8 @@ First version of Tappitas on Google Play:
 | Icono (512x512)                          | `store/icon-512.png`                           |
 | Gráfico de funciones, español (1024x500) | `store/feature-graphic-es-1024x500.png`        |
 | Gráfico de funciones, inglés (1024x500)  | `store/feature-graphic-en-1024x500.png`        |
-| Capturas de teléfono (1080x2160)         | `store/screenshots/`, en el orden de su número |
+| Capturas, español (1080x2160)            | `store/screenshots/`, en el orden de su número |
+| Capturas, inglés (1080x2160)             | `store/screenshots/en/`, en el mismo orden     |
 
 ## 4. Configuración de la ficha
 
