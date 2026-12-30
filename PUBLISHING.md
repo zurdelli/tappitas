@@ -64,28 +64,8 @@ En cada subida nueva, aumenta el número tras el `+` de `version:` en
 
 ## 5. Ficha
 
-- Icono: `store/icon-512.png`. Cabecera: `store/feature-graphic-1024x500.png`.
-  El icono está ampliado desde 192 px: sustitúyelo por el original en 512x512 si
-  lo conservas.
-- Capturas: al menos 2, hechas con la versión nueva (las de `screenshots/` son
-  antiguas). El lado largo no puede superar el doble del corto: recorta las de
-  1080x2400 a 1080x2160.
+Los textos en español e inglés, los gráficos y las respuestas a los formularios
+están en [store/ficha-google-play.md](store/ficha-google-play.md).
 
-**Descripción breve**
-
-> Organiza tu colección de chapas: foto, cervecería, país, colores y estadísticas.
-
-**Descripción completa**
-
-> Tappitas te ayuda a llevar tu colección de chapas de botella en el móvil.
->
-> • Haz una foto de cada chapa y recórtala en círculo
-> • Guarda cervecería, país, tipo, colores, fecha, lugar y valoración
-> • Busca y ordena tu colección
-> • Consulta estadísticas por color, país, cervecería, fecha y lugar
-> • Exporta e importa copias de seguridad
->
-> • Marca tus favoritas y evita añadir chapas repetidas
-> • Tema claro y oscuro, en español e inglés
->
-> Sin cuentas ni anuncios. Tu colección se guarda en tu dispositivo.
+El icono `store/icon-512.png` está ampliado desde 192 px: sustitúyelo por el
+original en 512x512 si lo conservas.
